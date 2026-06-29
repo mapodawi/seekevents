@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SeekEvents - Event Graphics That Build Themselves</title>
+<!-- Deadline Funnel --><script data-cfasync="false" type="text/javascript">function SendUrlToDeadlineFunnel(e){var r,t,c,a,h,n,o,A,i = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",d=0,l=0,s="",u=[];if(!e)return e;do r=e.charCodeAt(d++),t=e.charCodeAt(d++),c=e.charCodeAt(d++),A=r<<16|t<<8|c,a=A>>18&63,h=A>>12&63,n=A>>6&63,o=63&A,u[l++]=i.charAt(a)+i.charAt(h)+i.charAt(n)+i.charAt(o);while(d<e.length);s=u.join("");var C=e.length%3;var decoded = (C?s.slice(0,C-3):s)+"===".slice(C||3);decoded = decoded.replace("+", "-");decoded = decoded.replace("/", "_");return decoded;} var dfUrl = SendUrlToDeadlineFunnel(location.href); var dfParentUrlValue;try {dfParentUrlValue = window.parent.location.href;} catch(err) {if(err.name === "SecurityError") {dfParentUrlValue = document.referrer;}}var dfParentUrl = (parent !== window) ? ("/" + SendUrlToDeadlineFunnel(dfParentUrlValue)) : "";(function() {var s = document.createElement("script");s.type = "text/javascript";s.async = true;s.setAttribute("data-scriptid", "dfunifiedcode");s.src ="https://a.deadlinefunnel.com/unified/reactunified.bundle.js?userIdHash=eyJpdiI6Ik9vXC9IZ3dTYzVJWGdxZ1VvXC9SRFBEQT09IiwidmFsdWUiOiJVKzNVUENDRjRBb1RKeDRzejc4RTZBPT0iLCJtYWMiOiIxOTA2ZDRjZTlmZWZmMGM4MGZmNzQwNTEwYWYzYTM0ODFkZWJkZTg0ODhmY2Q4YTQxN2ZiNmIxNzRhZjczZjVjIn0=&pageFromUrl="+dfUrl+"&parentPageFromUrl="+dfParentUrl;var s2 = document.getElementsByTagName("script")[0];s2.parentNode.insertBefore(s, s2);})();</script><!-- End Deadline Funnel -->
+<link href="https://seektools.seekpages.com/images/serial-logo-.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────────────── */
+:root {
+  --ink:    #0f0f0f;
+  --ink2:   #1a1a1a;
+  --pink:   #ff0075;
+  --pink-d: #cc005e;
+  --paper:  #f7f5f2;
+  --paper2: #eeebe6;
+  --white:  #ffffff;
+  --gray:   #6b6b6b;
+  --gray-l: #b8b8b8;
+  --border: rgba(255,255,255,0.1);
+  --rborder: rgba(0,0,0,0.1);
+
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --r: 12px;
+  --r-lg: 20px;
+  --max: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* ── UTILS ───────────────────────────────────────────────────────────── */
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--pink); color: #fff; padding: 4px 12px; border-radius: 4px; }
+.tag-outline { background: transparent; border: 1.5px solid var(--pink); color: var(--pink); }
+.pink { color: var(--pink); }
+.italic { font-family: var(--font-display); font-style: italic; }
+
+/* ── NAV ──────────────────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--ink); border-bottom: 1px solid var(--border);
+  padding: 0 24px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo img { height: 32px; }
+.nav-logo-text { font-size: 17px; font-weight: 800; color: #fff; letter-spacing: -.02em; }
+.nav-logo-text span { color: var(--pink); }
+.nav-cta {
+  background: var(--pink); color: #fff; font-size: 13px; font-weight: 700;
+  padding: 9px 20px; border-radius: 8px; text-decoration: none;
+  transition: background .15s;
+}
+.nav-cta:hover { background: var(--pink-d); }
+
+/* ── HERO ─────────────────────────────────────────────────────────────── */
+.hero {
+  background: var(--ink);
+  padding: 120px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,0,117,.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow { margin-bottom: 20px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5.5vw, 72px);
+  color: #fff; line-height: 1.1;
+  margin-bottom: 22px;
+  position: relative;
+}
+.hero h1 em { color: var(--pink); font-style: italic; }
+.hero-sub {
+  font-size: clamp(16px, 2vw, 20px); color: var(--gray-l);
+  max-width: 620px; margin: 0 auto 36px; line-height: 1.6;
+}
+.hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px; }
+.btn-primary {
+  background: var(--pink); color: #fff; font-size: 16px; font-weight: 700;
+  padding: 16px 32px; border-radius: 10px; text-decoration: none;
+  transition: background .15s, transform .1s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--pink-d); transform: translateY(-1px); }
+.btn-ghost {
+  background: transparent; color: #fff; font-size: 15px; font-weight: 600;
+  padding: 15px 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.25);
+  text-decoration: none; transition: border-color .15s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.5); }
+
+/* ── VIDEO PLACEHOLDER ──────────────────────────────────────────────────── */
+.video-wrap {
+  max-width: 800px; margin: 0 auto;
+  border-radius: var(--r-lg); overflow: hidden;
+  border: 2px solid rgba(255,255,255,.12);
+  background: #111;
+  position: relative;
+}
+.video-placeholder {
+  aspect-ratio: 16/9;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; color: rgba(255,255,255,.4);
+}
+.video-placeholder .play-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--pink); display: flex; align-items: center; justify-content: center;
+  opacity: .85;
+}
+.video-placeholder .play-icon svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+.video-placeholder p { font-size: 14px; }
+
+/* ── SECTION BASE ────────────────────────────────────────────────────── */
+section { padding: 90px 0; }
+section.dark { background: var(--ink2); color: #fff; }
+section.paper { background: var(--paper); }
+section.paper2 { background: var(--paper2); }
+section.pink-bg { background: var(--pink); color: #fff; }
+
+.section-head { text-align: center; margin-bottom: 56px; }
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 50px); line-height: 1.15;
+  margin-top: 14px; margin-bottom: 16px;
+}
+.section-head p { font-size: 18px; line-height: 1.65; color: var(--gray); max-width: 600px; margin: 0 auto; }
+section.dark .section-head p { color: var(--gray-l); }
+
+/* ── PAIN SECTION ──────────────────────────────────────────────────── */
+.pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pain-card {
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--r); padding: 28px;
+}
+.pain-card .pain-num { font-size: 48px; font-weight: 900; color: var(--pink); opacity: .25; line-height: 1; margin-bottom: 12px; }
+.pain-card h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.pain-card p { font-size: 15px; line-height: 1.6; color: var(--gray-l); }
+.pain-callout {
+  margin-top: 32px; padding: 28px 32px;
+  background: rgba(255,0,117,.1); border: 1.5px solid rgba(255,0,117,.35);
+  border-radius: var(--r); text-align: center;
+}
+.pain-callout p { font-size: 18px; font-weight: 600; color: #fff; line-height: 1.5; }
+.pain-callout span { color: var(--pink); }
+
+/* ── FEATURED FEATURE CARDS ──────────────────────────────────────────── */
+.feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.feat-grid.flip { direction: rtl; }
+.feat-grid.flip > * { direction: ltr; }
+
+.feat-text .feat-tag { margin-bottom: 16px; }
+.feat-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px); line-height: 1.2;
+  margin-bottom: 18px;
+}
+.feat-text p { font-size: 17px; line-height: 1.7; color: var(--gray); margin-bottom: 16px; }
+section.dark .feat-text p { color: var(--gray-l); }
+
+.feat-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.feat-bullets li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.5; }
+.feat-bullets li::before { content: ''; display: block; width: 18px; height: 18px; min-width: 18px; border-radius: 50%; background: var(--pink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6l3 3 5-5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 12px; background-repeat: no-repeat; background-position: center; margin-top: 1px; }
+
+.sizes-list { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.sizes-list-item { display: flex; align-items: center; gap: 12px; background: var(--paper2); border-radius: 8px; padding: 12px 16px; }
+section.dark .sizes-list-item { background: rgba(255,255,255,.06); }
+.sizes-label { font-size: 14px; font-weight: 800; color: var(--pink); min-width: 110px; flex-shrink: 0; }
+.sizes-desc { font-size: 14px; color: var(--gray); line-height: 1.4; }
+section.dark .sizes-desc { color: var(--gray-l); }
+
+/* ── FEATURE VISUAL PANELS ─────────────────────────────────────────── */
+.feat-visual {
+  border-radius: var(--r-lg); overflow: hidden;
+  background: #111; border: 1.5px solid rgba(255,255,255,.08);
+  min-height: 320px; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+section.paper .feat-visual,
+section.paper2 .feat-visual {
+  background: var(--ink); border-color: rgba(0,0,0,.1);
+}
+
+/* Sizes visual - three format cards */
+.sizes-visual { width: 100%; padding: 32px; display: flex; gap: 14px; align-items: flex-end; justify-content: center; }
+.size-card { background: var(--pink); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px; }
+.size-card .size-label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,.8); letter-spacing: .05em; }
+.size-1 { width: 90px; height: 90px; }
+.size-2 { width: 90px; height: 112px; }
+.size-3 { width: 76px; height: 136px; }
+.size-card-inner { width: 100%; height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 6px; }
+.size-icon { font-size: 22px; }
+
+/* Saved events visual */
+.saved-visual { width: 100%; padding: 24px; }
+.saved-card {
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+  border-radius: 10px; padding: 16px 20px;
+  margin-bottom: 10px;
+}
+.saved-card:last-child { margin-bottom: 0; }
+.saved-row { display: flex; justify-content: space-between; align-items: center; }
+.saved-name { font-size: 13px; font-weight: 700; color: #fff; }
+.saved-date { font-size: 12px; color: var(--pink); font-weight: 600; }
+.saved-meta { font-size: 11px; color: var(--gray-l); margin-top: 4px; }
+.saved-badge {
+  display: inline-block; font-size: 10px; font-weight: 700; background: rgba(255,0,117,.2);
+  color: var(--pink); border-radius: 4px; padding: 2px 8px; margin-top: 6px;
+  border: 1px solid rgba(255,0,117,.35);
+}
+
+/* Series visual */
+.series-visual { width: 100%; padding: 24px; }
+.series-week { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.series-week:last-child { margin-bottom: 0; }
+.series-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+.series-bar {
+  flex: 1; background: rgba(255,255,255,.08); border-radius: 6px; padding: 10px 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.series-bar-label { font-size: 12px; font-weight: 600; color: #fff; }
+.series-bar-sizes { display: flex; gap: 5px; }
+.series-size { width: 20px; height: 20px; border-radius: 3px; background: var(--pink); opacity: .7; }
+.series-size.tall { width: 16px; height: 24px; }
+.series-size.story { width: 14px; height: 26px; }
+
+/* Highlight visual */
+.highlight-visual { width: 100%; padding: 24px; }
+.highlight-text-box {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px; padding: 16px; margin-bottom: 14px; font-size: 13px; line-height: 1.7; color: var(--gray-l);
+}
+.highlight-span { background: rgba(255,255,117,.3); color: #fff; border-radius: 3px; padding: 1px 3px; }
+.highlight-menu {
+  background: #fff; border-radius: 8px; padding: 6px 0; width: 190px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.highlight-menu-item {
+  display: flex; align-items: center; gap: 8px; padding: 9px 14px;
+  font-size: 12px; color: var(--ink); font-weight: 500; cursor: default;
+}
+.highlight-menu-item.active { background: rgba(255,0,117,.08); color: var(--pink); font-weight: 700; }
+.highlight-menu-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--pink); }
+
+/* ── TEMPLATES GRID ─────────────────────────────────────────────────── */
+.templates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tmpl-card {
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1.5px solid var(--rborder);
+  background: var(--white);
+  transition: transform .15s, box-shadow .15s;
+}
+.tmpl-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+.tmpl-thumb { position: relative; overflow: hidden; width: 100%; }
+.tmpl-thumb img { width: 100%; height: auto; display: block; }
+.tmpl-name { font-size: 13px; font-weight: 700; padding: 10px 14px 12px; color: var(--ink); }
+
+/* Template thumb styles */
+.t-spotlight { background: #0f0f0f; display: flex; align-items: center; justify-content: center; }
+.t-spotlight::before { content: 'TRIVIA NIGHT'; font-size: 15px; font-weight: 900; color: #fff; letter-spacing: .12em; text-align: center; }
+
+.t-pass { background: linear-gradient(135deg, #1a1a2e, #16213e); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.t-pass::before { content: '■ ADMIT ONE ■'; font-size: 10px; font-weight: 800; color: var(--pink); letter-spacing: .1em; }
+.t-pass::after { content: 'HAPPY HOUR'; font-size: 16px; font-weight: 900; color: #fff; }
+
+.t-billboard { background: #1a1a1a; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.t-billboard::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.8) 100%); }
+.t-billboard-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #2d4a22, #1a3a1a); opacity: .6; }
+
+.t-duotone { background: linear-gradient(135deg, #ff0075 0%, #7b0038 100%); display: flex; align-items: center; justify-content: center; }
+
+.t-roadside { background: #111; display: flex; align-items: center; justify-content: center; }
+.roadside-inner { width: 80%; padding: 8px; background: rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.3); border-radius: 4px; text-align: center; }
+.roadside-inner span { font-size: 11px; font-weight: 800; color: #fff; letter-spacing: .08em; display: block; }
+
+.t-headliner { background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-bottom: 3px solid var(--pink); }
+.t-headliner::before { content: 'OPEN MIC'; font-size: 18px; font-weight: 900; color: var(--ink); }
+.t-headliner::after { content: 'EVERY WEDNESDAY'; font-size: 9px; letter-spacing: .15em; color: var(--gray); font-weight: 700; }
+
+.t-ticket { background: #fdf6ec; display: flex; align-items: center; justify-content: center; position: relative; }
+.ticket-stub { width: 80%; height: 80px; background: #fff3dc; border: 1.5px dashed #d4a853; border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.ticket-stub span { font-size: 12px; font-weight: 800; color: #7a5c1e; letter-spacing: .08em; }
+
+.t-sticky { background: #fef3c7; display: flex; align-items: center; justify-content: center; }
+.t-sticky::before { content: 'FARMERS MARKET\ASaturday 8am'; white-space: pre; font-size: 13px; font-weight: 700; color: #78350f; text-align: center; line-height: 1.4; }
+
+.t-inset { background: var(--ink); display: flex; align-items: center; justify-content: center; }
+.inset-box { width: 70%; height: 70%; border: 2px solid var(--pink); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.inset-box span { font-size: 10px; font-weight: 800; color: #fff; letter-spacing: .1em; }
+
+.t-marquee { background: linear-gradient(90deg, #0d0d0d 0%, #1a1a1a 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.marquee-text { font-size: 13px; font-weight: 800; color: rgba(255,255,255,.15); letter-spacing: .12em; white-space: nowrap; }
+.marquee-text span { color: var(--pink); }
+
+.t-stacked { background: var(--paper2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.stacked-line { height: 10px; border-radius: 3px; background: var(--ink); }
+
+.t-framed { background: #f0f0f0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.framed-inner { width: 100%; height: 100%; border: 3px solid var(--ink); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.framed-inner span { font-size: 11px; font-weight: 800; color: var(--ink); letter-spacing: .1em; }
+
+.t-texts { background: #fff; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; padding: 16px; }
+.texts-line { background: var(--ink); border-radius: 2px; height: 8px; }
+.texts-line.accent { background: var(--pink); }
+
+.t-promo { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); display: flex; align-items: center; justify-content: center; }
+.t-promo::before { content: 'PROMO'; font-size: 22px; font-weight: 900; color: rgba(255,255,255,.15); letter-spacing: .2em; }
+
+/* ── HOW IT WORKS ────────────────────────────────────────────────────── */
+.steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; position: relative; }
+.steps-row::before {
+  content: ''; position: absolute; top: 32px; left: calc(16.66% + 16px); right: calc(16.66% + 16px);
+  height: 1px; background: var(--rborder); z-index: 0;
+}
+.step { text-align: center; position: relative; z-index: 1; }
+.step-num {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--ink); color: #fff; font-size: 22px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px; border: 3px solid var(--paper2);
+}
+section.dark .step-num { background: var(--pink); border-color: var(--ink2); }
+.step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.step p { font-size: 15px; line-height: 1.6; color: var(--gray); }
+section.dark .step p { color: var(--gray-l); }
+
+/* ── COMPARISON TABLE ────────────────────────────────────────────────── */
+.compare-wrap { overflow-x: auto; }
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th { padding: 14px 20px; font-size: 13px; font-weight: 700; text-align: left; letter-spacing: .05em; text-transform: uppercase; }
+.compare-table th:first-child { color: var(--gray); }
+.compare-table th.col-seek { background: var(--pink); color: #fff; border-radius: 10px 10px 0 0; text-align: center; }
+.compare-table th.col-canva { color: var(--gray-l); text-align: center; }
+.compare-table td { padding: 14px 20px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table td:nth-child(2) { text-align: center; background: rgba(255,0,117,.06); border-left: 1.5px solid rgba(255,0,117,.3); border-right: 1.5px solid rgba(255,0,117,.3); }
+.compare-table tr:last-child td:nth-child(2) { border-radius: 0 0 0 0; border-bottom: 1.5px solid rgba(255,0,117,.3); }
+.compare-table td:nth-child(3) { text-align: center; color: var(--gray-l); }
+.check { color: var(--pink); font-size: 18px; }
+.cross { color: #555; font-size: 18px; }
+section.dark .compare-table td { color: #ccc; }
+section.dark .compare-table td:first-child { color: var(--gray-l); }
+.compare-table td { color: var(--ink); }
+.compare-table td:first-child { color: var(--gray); }
+.compare-table td { border-bottom: 1px solid var(--rborder); }
+.compare-table th.col-canva { color: var(--gray); }
+
+/* ── MULTI-BRAND ────────────────────────────────────────────────────── */
+.brand-switcher {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-lg); padding: 28px; max-width: 520px; margin: 0 auto;
+}
+.brand-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.brand-tab {
+  padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  border: 1.5px solid rgba(255,255,255,.15); color: rgba(255,255,255,.5);
+  cursor: default;
+}
+.brand-tab.active { background: var(--pink); color: #fff; border-color: var(--pink); }
+.brand-preview { background: rgba(255,255,255,.05); border-radius: 10px; padding: 16px; }
+.brand-color-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.brand-swatch { width: 24px; height: 24px; border-radius: 50%; }
+.brand-events-list { display: flex; flex-direction: column; gap: 6px; }
+.brand-event-row { display: flex; justify-content: space-between; font-size: 13px; }
+.brand-event-name { color: #fff; font-weight: 500; }
+.brand-event-date { color: var(--pink); }
+
+/* ── PRICING ─────────────────────────────────────────────────────────── */
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 760px; margin: 0 auto; }
+.price-card {
+  background: rgba(255,255,255,.05); border: 1.5px solid rgba(255,255,255,.12);
+  border-radius: var(--r-lg); padding: 36px 32px;
+}
+.price-card.featured {
+  background: var(--pink); border-color: var(--pink);
+  position: relative;
+}
+.price-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: var(--pink); font-size: 10px; font-weight: 800;
+  letter-spacing: .12em; padding: 4px 14px; border-radius: 20px;
+}
+.price-tier { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-l); margin-bottom: 8px; }
+.price-card.featured .price-tier { color: rgba(255,255,255,.7); }
+.price-name { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 16px; }
+.price-amount { font-size: 52px; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 4px; }
+.price-amount sup { font-size: 24px; vertical-align: top; margin-top: 8px; }
+.price-note { font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 28px; }
+.price-card.featured .price-note { color: rgba(255,255,255,.7); }
+.price-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 32px; }
+.price-features li { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: rgba(255,255,255,.85); line-height: 1.4; }
+.price-features li::before { content: '✓'; color: #fff; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+.price-card:not(.featured) .price-features li::before { color: var(--pink); }
+.price-btn {
+  display: block; text-align: center; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+  text-decoration: none; transition: .15s;
+}
+.price-card:not(.featured) .price-btn { background: var(--pink); color: #fff; }
+.price-card:not(.featured) .price-btn:hover { background: var(--pink-d); }
+.price-card.featured .price-btn { background: #fff; color: var(--pink); }
+.price-card.featured .price-btn:hover { background: rgba(255,255,255,.9); }
+
+/* ── FAQ ─────────────────────────────────────────────────────────────── */
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+.faq-item {
+  border: 1px solid rgba(255,255,255,.1); border-radius: var(--r);
+  overflow: hidden; background: var(--ink2);
+}
+.faq-q {
+  width: 100%; background: var(--ink2); border: none; cursor: pointer;
+  padding: 20px 24px; text-align: left; font-family: var(--font-body);
+  font-size: 16px; font-weight: 600; color: #fff;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.faq-q:hover { background: #222; }
+.faq-icon { font-size: 20px; color: var(--pink); flex-shrink: 0; transition: transform .2s; }
+.faq-q[aria-expanded="true"] .faq-icon { transform: rotate(45deg); }
+.faq-a { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s; background: var(--ink2); }
+.faq-a.open { max-height: 300px; padding: 0 24px 20px; }
+.faq-a p { font-size: 15px; line-height: 1.7; color: var(--gray-l); }
+
+/* ── FINAL CTA ───────────────────────────────────────────────────────── */
+.final-cta { background: var(--ink); text-align: center; padding: 100px 24px; position: relative; overflow: hidden; }
+.final-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(255,0,117,.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.final-cta h2 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 60px); color: #fff; margin-bottom: 20px; line-height: 1.1; position: relative; }
+.final-cta h2 em { color: var(--pink); }
+.final-cta p { font-size: 18px; color: var(--gray-l); margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; position: relative; }
+.final-cta .ctas { position: relative; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ──────────────────────────────────────────────────────────── */
+footer {
+  background: #080808; border-top: 1px solid rgba(255,255,255,.07);
+  padding: 40px 24px; text-align: center;
+}
+footer p { font-size: 13px; color: #555; }
+footer a { color: #777; text-decoration: none; }
+footer a:hover { color: #aaa; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  nav { display: none; }
+  .templates-grid { grid-template-columns: repeat(2, 1fr); }
+  .feat-bullets li { font-size: 14px; }
+  .feat-bullets li strong { display: block; }
+  section { padding: 60px 0; }
+  nav .nav-logo-text { display: none; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: 1fr; }
+  .feat-grid.flip { direction: ltr; }
+  .feat-visual { min-height: 240px; }
+  .steps-row { grid-template-columns: 1fr; }
+  .steps-row::before { display: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .compare-table { font-size: 13px; }
+  .compare-table td, .compare-table th { padding: 10px 12px; }
+}
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; align-items: center; }
+}
+</style>
+<title>SeekEvents</title>
+<meta content="SeekEvents" property="og:title"/>
+<meta content="The Smart Social graphic creator built specifically for businesses that hold weekly events to drive more sales." name="description"/>
+<meta content="The Smart Social graphic creator built specifically for businesses that hold weekly events to drive more sales." property="og:description"/>
+<meta content="https://seektools.seekpages.com/images/new-software-2-.jpg" property="og:image"/>
+<meta content="https://seektools.seekpages.com/seekevents" property="og:url"/>
+<meta content="website" property="og:type"/>
+<style id="seekevents-final-fix-style">
+iframe[src*="player.vimeo.com/video/"]{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.vimeoFallbackWrap{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  margin-top:14px!important;
+}
+.vimeoFallbackBtn{
+  display:inline-block!important;
+  padding:12px 18px!important;
+  border-radius:8px!important;
+  background:#1ab7ea!important;
+  color:#fff!important;
+  text-decoration:none!important;
+  font-weight:700!important;
+  font-family:inherit!important;
+}
+.vimeoFallbackBtn:hover{filter:brightness(0.92)!important}
+.faq-q{cursor:pointer!important}
+.faq-a{
+  display:none;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.faq-a.open{
+  display:block!important;
+  max-height:none!important;
+  padding:0 24px 20px!important;
+}
+.faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg)!important}
+</style></head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="#">
+<img alt="Serial Progress Seeker" src="https://seektools.seekpages.com/images/4.png" style="height:32px;"/>
+</a>
+<a class="nav-cta" href="#pricing">Get SeekEvents →</a>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="wrap">
+<div class="hero-eyebrow">
+<span class="tag">Meet SeekEvents</span>
+</div>
+<h1 style="font-size:clamp(26px,3.8vw,52px);">The Smart Social graphic creator built specifically <span style="color:var(--pink);text-decoration:underline;text-underline-offset:6px;">for businesses that hold weekly events</span> to drive more sales.</h1>
+<!-- VIDEO PLACEHOLDER -->
+<div class="video-wrap">
+<div style="padding:56.25% 0 0 0;position:relative;">
+<iframe allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen="" frameborder="0" src="https://player.vimeo.com/video/1204563606?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="SeekEvents Demo"></iframe>
+</div>
+<div class="vimeoFallbackWrap"><a class="vimeoFallbackBtn" href="https://vimeo.com/1204563606" rel="noopener noreferrer" target="_blank">▶ Watch on Vimeo</a></div></div>
+<p class="hero-sub" style="margin-top:36px;">Fill in your event details once. Get every size, every format, on-brand - in seconds. No Canva. No designer. No resizing.</p>
+<div class="hero-ctas">
+<a class="btn-primary" href="#pricing">Get SeekEvents Now →</a>
+<a class="btn-ghost" href="#how-it-works">See how it works</a>
+</div>
+</div>
+</section>
+<!-- PAIN -->
+<section class="dark">
+<div class="wrap">
+<div class="section-head">
+<span class="tag tag-outline">The problem</span>
+<h2>Promoting an event isn't one graphic.<br/>It's <em class="italic">many</em>.</h2>
+<p>The same event needs a square post, a vertical, and a Story - and it needs to go out multiple times. A weekly event multiplies that forever.</p>
+</div>
+<div class="pain-grid">
+<div class="pain-card">
+<div class="pain-num">01</div>
+<h3>You rebuild it every week in Canva</h3>
+<p>Open the old one, change the date, fix the alignment that broke, re-export all three sizes. Twenty minutes gone before you've posted a thing.</p>
+</div>
+<div class="pain-card">
+<div class="pain-num">02</div>
+<h3>You pay a designer - then wait</h3>
+<p>For a Tuesday trivia night? The turnaround kills the timeline and the cost kills the margin. No business should need a designer for a weekly post.</p>
+</div>
+<div class="pain-card">
+<div class="pain-num">03</div>
+<h3>The graphics go out inconsistent</h3>
+<p>Different fonts. Off-brand colors. Last week's logo. A rushed post that's technically done but doesn't look like your business.</p>
+</div>
+<div class="pain-card">
+<div class="pain-num">04</div>
+<h3>You skip the full run-up and hope</h3>
+<p>When making graphics takes this long, you post once instead of four times. Attendance suffers. The event was great - the promo let it down.</p>
+</div>
+</div>
+<div class="pain-callout">
+<p>SeekEvents collapses all of that into <span>a few clicks</span> - on-brand every time, every size, for every event you run.</p>
+</div>
+</div>
+</section>
+<!-- FEATURED: MAKE EVENT GRAPHIC -->
+<section class="paper2">
+<div class="wrap">
+<div class="feat-grid">
+<div class="feat-text">
+<div class="feat-tag"><span class="tag">Featured</span></div>
+<h2>Highlight it.<br/>Right-click.<br/><span class="pink">Done.</span></h2>
+<p>Event details already exist somewhere - an email, a text, a Facebook post, a listing. Stop retyping them.</p>
+<p>Just highlight the text on any page, right-click, and choose <strong>"Make Event Graphic."</strong> SeekEvents reads it and fills in the name, date, time, venue, price, and address for you - then drops you into the editor with those fields ready to review. Anything it can't confidently read, it leaves blank for you to finish.</p>
+<ul class="feat-bullets">
+<li>Works on any text - emails, websites, texts, listings</li>
+<li>Understands natural language: "this Friday," "doors at 7," "$10 at the door"</li>
+<li>Your event text never leaves your computer - fully local</li>
+<li>Fills what it can, you review and download</li>
+</ul>
+</div>
+<div class="feat-visual">
+<div class="highlight-visual">
+<div class="highlight-text-box">
+            Join us <span class="highlight-span">Friday July 18th for Happy Hour 5–8pm at The Anchor. $5 wells, $3 drafts. 220 Main St.</span> See you there!
+          </div>
+<div class="highlight-menu">
+<div class="highlight-menu-item">Copy</div>
+<div class="highlight-menu-item">Search web</div>
+<div class="highlight-menu-item active"><span class="dot"></span> Make Event Graphic</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED: ALL SIZES -->
+<section class="paper">
+<div class="wrap">
+<div class="feat-grid flip">
+<div class="feat-text">
+<div class="feat-tag"><span class="tag">Featured</span></div>
+<h2>Every size.<br/><span class="pink">One click.</span><br/>Zero rework.</h2>
+<p>You design the event once. SeekEvents outputs all three sizes that actually matter for event promo - and each layout is built for its shape, not just cropped.</p>
+<div class="sizes-list">
+<div class="sizes-list-item"><span class="sizes-label">1:1 square</span><span class="sizes-desc">1080×1080 - Instagram/Facebook feed post</span></div>
+<div class="sizes-list-item"><span class="sizes-label">4:5 vertical</span><span class="sizes-desc">1080×1350 - taller feed, more screen real estate</span></div>
+<div class="sizes-list-item"><span class="sizes-label">9:16 Story/Reel</span><span class="sizes-desc">1080×1920 - full-screen vertical</span></div>
+</div>
+<p style="margin-top:16px;">Hit <strong>"Download all 3 sizes"</strong> and you get the complete post-ready set. What used to take 20–30 minutes of resizing is one click.</p>
+</div>
+<div class="feat-visual">
+<div class="sizes-visual">
+<div class="size-card size-1">
+<div class="size-card-inner">
+<div class="size-icon">◼</div>
+</div>
+<span class="size-label">1:1</span>
+</div>
+<div class="size-card size-2">
+<div class="size-card-inner">
+<div class="size-icon">▬</div>
+</div>
+<span class="size-label">4:5</span>
+</div>
+<div class="size-card size-3">
+<div class="size-card-inner">
+<div class="size-icon">▮</div>
+</div>
+<span class="size-label">9:16</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED: SAVED EVENTS -->
+<section class="dark">
+<div class="wrap">
+<div class="feat-grid">
+<div class="feat-text">
+<div class="feat-tag"><span class="tag">Featured</span></div>
+<h2>Save it once.<br/><span class="pink">It dates itself</span><br/>every week.</h2>
+<p>Most events repeat. Trivia every Tuesday. Happy hour every Friday. Service every Sunday. SeekEvents lets you save an event as a reusable template.</p>
+<p>Here's the part that feels like magic: when you reload a saved event, SeekEvents automatically sets the date to the next time that day of the week comes around. Open it Monday - it's already set to <em>this Friday</em>. You don't touch the date.</p>
+<ul class="feat-bullets">
+<li>Saved events organized per brand</li>
+<li>Reload any weekly event - it's already dated for this week</li>
+<li>Shows a subtle note so you know it updated</li>
+<li>Open → already dated → download. Seconds, not minutes.</li>
+</ul>
+</div>
+<div class="feat-visual">
+<div class="saved-visual">
+<div class="saved-card">
+<div class="saved-row">
+<span class="saved-name">Trivia Night</span>
+<span class="saved-date">Tue Jul 22</span>
+</div>
+<div class="saved-meta">The Anchor Bar · 7pm</div>
+<div class="saved-badge">↻ Set to this Tuesday</div>
+</div>
+<div class="saved-card">
+<div class="saved-row">
+<span class="saved-name">Happy Hour</span>
+<span class="saved-date">Fri Jul 25</span>
+</div>
+<div class="saved-meta">The Anchor Bar · 5–8pm</div>
+<div class="saved-badge">↻ Set to this Friday</div>
+</div>
+<div class="saved-card">
+<div class="saved-row">
+<span class="saved-name">Sunday Service</span>
+<span class="saved-date">Sun Jul 27</span>
+</div>
+<div class="saved-meta">Main Campus · 10am</div>
+<div class="saved-badge">↻ Set to this Sunday</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURED: SERIES BUILDER -->
+<section class="paper2">
+<div class="wrap">
+<div class="feat-grid flip">
+<div class="feat-text">
+<div class="feat-tag"><span class="tag">Featured</span></div>
+<h2>A month of posts.<br/><span class="pink">One click.</span></h2>
+<p>For recurring events, you don't want one week - you want the whole month. The Series Builder does exactly that.</p>
+<p>From one event, generate four weeks of graphics at once, each with the date automatically advanced by a week, bundled into a single ZIP ready to schedule out.</p>
+<ul class="feat-bullets">
+<li>Four weekly dates computed for you from your start date</li>
+<li>Choose which sizes to include - file count updates live</li>
+<li>Every file named with its date - sorts cleanly in your folder</li>
+<li>A month of perfectly-dated on-brand graphics in seconds</li>
+</ul>
+</div>
+<div class="feat-visual">
+<div class="series-visual">
+<div class="series-week">
+<div class="series-dot"></div>
+<div class="series-bar">
+<span class="series-bar-label">Week 1 - Jul 22</span>
+<div class="series-bar-sizes">
+<div class="series-size"></div>
+<div class="series-size tall"></div>
+<div class="series-size story"></div>
+</div>
+</div>
+</div>
+<div class="series-week">
+<div class="series-dot"></div>
+<div class="series-bar">
+<span class="series-bar-label">Week 2 - Jul 29</span>
+<div class="series-bar-sizes">
+<div class="series-size"></div>
+<div class="series-size tall"></div>
+<div class="series-size story"></div>
+</div>
+</div>
+</div>
+<div class="series-week">
+<div class="series-dot"></div>
+<div class="series-bar">
+<span class="series-bar-label">Week 3 - Aug 5</span>
+<div class="series-bar-sizes">
+<div class="series-size"></div>
+<div class="series-size tall"></div>
+<div class="series-size story"></div>
+</div>
+</div>
+</div>
+<div class="series-week">
+<div class="series-dot"></div>
+<div class="series-bar">
+<span class="series-bar-label">Week 4 - Aug 12</span>
+<div class="series-bar-sizes">
+<div class="series-size"></div>
+<div class="series-size tall"></div>
+<div class="series-size story"></div>
+</div>
+</div>
+</div>
+<div style="margin-top:16px;padding:12px 14px;background:rgba(255,0,117,.15);border:1px solid rgba(255,0,117,.4);border-radius:8px;text-align:center;">
+<span style="font-size:13px;font-weight:700;color:#fff;">→ Download ZIP (12 files)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- TEMPLATES -->
+<section class="paper" id="templates">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">14 Templates</span>
+<h2>Look designed. Not templated.</h2>
+<p>Every template is auto-stamped with your logo, accent color, website, and handle. Pick the vibe - bold, editorial, ticket-style, or playful - and it's yours.</p>
+</div>
+<div class="templates-grid">
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Spotlight template" src="https://seektools.seekpages.com/images/spotlight.png"/></div>
+<div class="tmpl-name">Spotlight</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Pass template" src="https://seektools.seekpages.com/images/pass.png"/></div>
+<div class="tmpl-name">Pass</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Billboard template" src="https://seektools.seekpages.com/images/billboard.png"/></div>
+<div class="tmpl-name">Billboard</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Stacked template" src="https://seektools.seekpages.com/images/stacked.png"/></div>
+<div class="tmpl-name">Stacked</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Framed template" src="https://seektools.seekpages.com/images/framed.png"/></div>
+<div class="tmpl-name">Framed</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Duotone template" src="https://seektools.seekpages.com/images/duotone.png"/></div>
+<div class="tmpl-name">Duotone</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Banner template" src="https://seektools.seekpages.com/images/banner.png"/></div>
+<div class="tmpl-name">Banner</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Inset template" src="https://seektools.seekpages.com/images/inset.png"/></div>
+<div class="tmpl-name">Inset</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Ticket template" src="https://seektools.seekpages.com/images/ticket.png"/></div>
+<div class="tmpl-name">Ticket</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Headliner template" src="https://seektools.seekpages.com/images/headliner.png"/></div>
+<div class="tmpl-name">Headliner</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Texts template" src="https://seektools.seekpages.com/images/texts.png"/></div>
+<div class="tmpl-name">Texts</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Roadside template" src="https://seektools.seekpages.com/images/roadside.png"/></div>
+<div class="tmpl-name">Roadside</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Sticky Note template" src="https://seektools.seekpages.com/images/sticky-note.png"/></div>
+<div class="tmpl-name">Sticky Note</div>
+</div>
+<div class="tmpl-card">
+<div class="tmpl-thumb"><img alt="Marquee template" src="https://seektools.seekpages.com/images/marquee.png"/></div>
+<div class="tmpl-name">Marquee</div>
+</div>
+</div>
+<div style="margin-top:40px;text-align:center;">
+<p style="font-size:17px;color:var(--gray);max-width:600px;margin:0 auto;">
+        You could literally have every design above for your event designed, resized, downloaded, and ready to post in under 90 seconds.
+      </p>
+</div>
+</div>
+</section>
+<!-- MULTI-BRAND (agency section) -->
+<section class="dark">
+<div class="wrap">
+<div class="feat-grid">
+<div class="feat-text">
+<div class="feat-tag"><span class="tag">For Agencies</span></div>
+<h2>Every client.<br/><span class="pink">One tool.</span></h2>
+<p>SeekEvents holds multiple brand profiles and switches between them in one click. Each client's logo, colors, website, handle, and saved events are kept separate.</p>
+<p>Switch to a client - the whole tool and their entire event library is theirs. No reconfiguring. No mixing up brands.</p>
+<ul class="feat-bullets">
+<li>Unlimited brand profiles - one per client</li>
+<li>Each client has their own saved event library</li>
+<li>Switch brands in one click</li>
+<li>Export/restore all profiles - your whole setup, portable</li>
+</ul>
+</div>
+<div class="feat-visual">
+<div class="brand-switcher">
+<div class="brand-tabs">
+<div class="brand-tab active">The Anchor Bar</div>
+<div class="brand-tab">Crossfit South</div>
+<div class="brand-tab">Cedar Grove Church</div>
+</div>
+<div class="brand-preview">
+<div class="brand-color-row">
+<div class="brand-swatch" style="background:#ff0075;"></div>
+<div class="brand-swatch" style="background:#1a1a1a;"></div>
+<div class="brand-swatch" style="background:#fff;border:1px solid rgba(255,255,255,.2)"></div>
+</div>
+<div class="brand-events-list">
+<div class="brand-event-row">
+<span class="brand-event-name">Trivia Night</span>
+<span class="brand-event-date">Tue Jul 22</span>
+</div>
+<div class="brand-event-row">
+<span class="brand-event-name">Happy Hour</span>
+<span class="brand-event-date">Fri Jul 25</span>
+</div>
+<div class="brand-event-row">
+<span class="brand-event-name">Live Music</span>
+<span class="brand-event-date">Sat Jul 26</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS -->
+<section class="paper" id="how-it-works">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">How it works</span>
+<h2>Three steps. That's the whole thing.</h2>
+</div>
+<div class="steps-row">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Add your event</h3>
+<p>Type it in, load a saved one, or highlight the text anywhere and let SeekEvents fill it in for you.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>Pick a design</h3>
+<p>Choose from 14 on-brand templates. The live preview updates as you type. Your logo and colors are already on it.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Download</h3>
+<p>Grab one size, all three, or generate a full 4-week series as a ZIP. Ready to post.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- COMPARISON -->
+<section class="paper2">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">SeekEvents vs. Canva</span>
+<h2>Canva is a blank canvas.<br/>SeekEvents is <em class="italic">built for events.</em></h2>
+</div>
+<div class="compare-wrap">
+<table class="compare-table">
+<thead>
+<tr>
+<th></th>
+<th class="col-seek">SeekEvents</th>
+<th class="col-canva">Canva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All 3 sizes from one design</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">Manual resize each one</span></td>
+</tr>
+<tr>
+<td>Brand applied automatically</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">Set it up every time</span></td>
+</tr>
+<tr>
+<td>Save recurring events, reuse weekly</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">Duplicate and manually update</span></td>
+</tr>
+<tr>
+<td>Smart date prediction for weekly events</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">-</span></td>
+</tr>
+<tr>
+<td>Batch a month of graphics in one click</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">-</span></td>
+</tr>
+<tr>
+<td>Highlight text → graphic in seconds</td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">-</span></td>
+</tr>
+<tr>
+<td>Time to produce one week's graphics</td>
+<td><span class="check">~2 minutes</span></td>
+<td><span class="cross">20–30 minutes</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- IMAGE NEEDS NOTE (remove before launch) -->
+<!--
+  IMAGE BRIEF FOR DESIGNER / PHOTOGRAPHER:
+  Replace the CSS-drawn template thumbs above with real screenshots once the tool is built.
+  Suggested shots:
+  1. Full tool UI - the event form filled in for "Trivia Night" with the live preview showing a finished graphic
+  2. Side-by-side of all 3 sizes (square, 4:5, story) for one event
+  3. The right-click context menu with "Make Event Graphic" highlighted
+  4. The saved events list with the "Set to this Friday" badge visible
+  5. The series builder ZIP download screen showing 4 weeks / 12 files
+  6. The brand switcher showing 3 client profiles
+  7. 3–4 finished graphic examples (real screenshots of the output) showing different templates
+-->
+<!-- PRICING -->
+<section class="dark" id="pricing">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">Pricing</span>
+<h2>Simple, one-time pricing.</h2>
+<p>No subscriptions. No monthly fees. Pay once and use it forever.</p>
+</div>
+<div class="pricing-grid">
+<div class="price-card">
+<div class="price-tier">Agency</div>
+<div class="price-name">SeekEvents Agency</div>
+<div class="price-amount"><sup>$</sup>97</div>
+<div class="price-note">One-time payment</div>
+<ul class="price-features">
+<li>All 14 templates</li>
+<li>All 3 output sizes (1:1, 4:5, 9:16)</li>
+<li>Unlimited saved events</li>
+<li>Smart date prediction</li>
+<li>Series builder (4-week batch)</li>
+<li>Highlight → Make Event Graphic</li>
+<li>Multiple brand profiles</li>
+<li>Export/restore backup</li>
+</ul>
+<a class="price-btn" href="https://serialprogress.samcart.com/products/seekevents-agency">Get Agency - $97 →</a>
+</div>
+<div class="price-card featured">
+<div class="price-tier">White Label</div>
+<div class="price-name">SeekEvents White Label</div>
+<div class="price-amount"><sup>$</sup>297</div>
+<div class="price-note">One-time payment</div>
+<ul class="price-features">
+<li>Everything in Agency</li>
+<li>Rebrand as your own tool</li>
+<li>Your logo, your name, your colors</li>
+<li>Sell or bundle with your services</li>
+<li>White-label license included</li>
+<li>Priority support</li>
+</ul>
+<a class="price-btn" href="https://serialprogress.samcart.com/products/seekevents-whitelabel">Get White Label - $297 →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- LAUNCH BONUS -->
+<section id="bonus" style="background:#fff;padding-top:0;padding-bottom:0;">
+<!-- Photo banner -->
+<div style="position:relative;height:380px;overflow:hidden;">
+<img alt="Agency owner working from a coffee shop" src="https://seektools.seekpages.com/images/brooke-cagle-ictkcvnxx_8-unsplash.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;"/>
+<div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,.7) 100%);"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;">
+<span class="tag" style="margin-bottom:16px;">Launch Bonus</span>
+<h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,52px);color:#fff;line-height:1.15;max-width:720px;">Free Mastermind Session:<br/>Turn SeekEvents Into <span style="color:var(--pink);">$10k/Month</span></h2>
+</div>
+</div>
+<div class="wrap" style="padding-top:56px;">
+<div style="max-width:680px;margin:0 auto;">
+<p style="font-size:18px;line-height:1.7;color:var(--gray);text-align:center;margin-bottom:40px;">Buy today and get access to an exclusive live mastermind where we walk digital agency owners through exactly how to build a $500/month per client "Social Media Events Promotion Service" - and scale it to $10k/month in under 90 days.</p>
+<div style="display:flex;flex-direction:column;gap:20px;">
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper2);">
+<div style="min-width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;">1</div>
+<div>
+<h3 style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">The exact service offer to pitch</h3>
+<p style="font-size:15px;line-height:1.65;color:var(--gray);">We'll give you the word-for-word positioning for your "Social Media Events Promotion" service - what to call it, what to charge, and how to frame it so $500/month feels like an obvious yes to any bar, restaurant, gym, or venue owner.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper2);">
+<div style="min-width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;">2</div>
+<div>
+<h3 style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">How to find the perfect clients with a simple social media search</h3>
+<p style="font-size:15px;line-height:1.65;color:var(--gray);">We'll show you a dead-simple search method that surfaces bars, venues, restaurants, and gyms already promoting events - meaning they already see the value. These are warm prospects hiding in plain sight.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper2);">
+<div style="min-width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;">3</div>
+<div>
+<h3 style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">How to land your first 3 clients in 30 days</h3>
+<p style="font-size:15px;line-height:1.65;color:var(--gray);">We'll walk through the exact outreach strategy - who to target, where to find them, and what to say - so you're not guessing. Three clients at $500/month is $1,500 MRR. That's your proof of concept.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper2);">
+<div style="min-width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;">4</div>
+<div>
+<h3 style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">The delivery system that keeps clients forever</h3>
+<p style="font-size:15px;line-height:1.65;color:var(--gray);">You'll see exactly how to deliver the service using SeekEvents so each client takes you less than 2 hours a month - making this the highest-margin retainer in your agency.</p>
+</div>
+</div>
+<div style="display:flex;gap:20px;align-items:flex-start;padding:24px;background:var(--paper);border-radius:var(--r);border:1.5px solid var(--paper2);">
+<div style="min-width:40px;height:40px;border-radius:50%;background:var(--pink);color:#fff;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;">5</div>
+<div>
+<h3 style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px;">How to scale to $10k/month without hiring</h3>
+<p style="font-size:15px;line-height:1.65;color:var(--gray);">We'll map out the path from 3 clients to 20 - what systems to put in place, how to use SeekEvents across your entire roster, and how to add upsells that push revenue without adding work.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div style="padding-bottom:90px;"></div>
+</section>
+<section class="dark">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">Pricing</span>
+<h2>Simple, one-time pricing.</h2>
+<p>No subscriptions. No monthly fees. Pay once and use it forever.</p>
+</div>
+<div class="pricing-grid">
+<div class="price-card">
+<div class="price-tier">Agency</div>
+<div class="price-name">SeekEvents Agency</div>
+<div class="price-amount"><sup>$</sup>97</div>
+<div class="price-note">One-time payment</div>
+<ul class="price-features">
+<li>All 14 templates</li>
+<li>All 3 output sizes (1:1, 4:5, 9:16)</li>
+<li>Unlimited saved events</li>
+<li>Smart date prediction</li>
+<li>Series builder (4-week batch)</li>
+<li>Highlight → Make Event Graphic</li>
+<li>Multiple brand profiles</li>
+<li>Export/restore backup</li>
+</ul>
+<a class="price-btn" href="https://serialprogress.samcart.com/products/seekevents-agency">Get Agency - $97 →</a>
+</div>
+<div class="price-card featured">
+<div class="price-tier">White Label</div>
+<div class="price-name">SeekEvents White Label</div>
+<div class="price-amount"><sup>$</sup>297</div>
+<div class="price-note">One-time payment</div>
+<ul class="price-features">
+<li>Everything in Agency</li>
+<li>Rebrand as your own tool</li>
+<li>Your logo, your name, your colors</li>
+<li>Sell or bundle with your services</li>
+<li>White-label license included</li>
+<li>Priority support</li>
+</ul>
+<a class="price-btn" href="https://serialprogress.samcart.com/products/seekevents-whitelabel">Get White Label - $297 →</a>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section id="faq" style="background:#fff;">
+<div class="wrap">
+<div class="section-head">
+<span class="tag">FAQ</span>
+<h2 style="color:var(--ink);">Frequently Asked Questions</h2>
+</div>
+<div class="faq-list">
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Does it work with any type of event?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>Yes. SeekEvents is built for any event you'd promote on social - trivia nights, happy hours, live music, markets, fitness classes, church services, workshops, pop-ups, sporting events, and more. If it has a name, a date, and a venue, SeekEvents can build a graphic for it.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Does it post to social media for me?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>No - SeekEvents produces image files (PNG) that are ready to post. You download them and post through your platform of choice, or drop them into a scheduler like Buffer or Later. This keeps the tool simple and keeps your posting workflow wherever you already have it.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          How does the "Make Event Graphic" feature actually work?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>You highlight text on any page - an email, a website, a text message - right-click, and choose "Make Event Graphic." SeekEvents reads the selected text locally on your computer and fills in the event details it can identify. Nothing is sent to a server. It's smart pattern-matching, not AI - it fills what it can confidently read, and leaves anything unclear blank for you to fill in manually. Think of it as a great head start, not a guarantee of perfection.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Can it pull details from an Eventbrite or Facebook Events link?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>Not from a URL - it reads text you select and highlight on a page. So if you navigate to an Eventbrite listing and highlight the event details on the page, yes, it can read those. But it doesn't import from links or scrape pages automatically. Highlight the text, and it takes it from there.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Is it hard to set up?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>Setup takes a few minutes: install it, add your brand once (logo, accent color, website, handle), and every graphic from then on is automatically branded. If you're setting up for multiple clients, the backup/restore feature lets you export a full setup and restore it on another machine instantly.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          How does it install?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>SeekEvents runs as a browser extension. After purchase you'll receive installation instructions - setup takes under two minutes and you'll be creating graphics right away.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          What's included in the White Label license?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>The White Label license includes everything in the Agency license, plus the full rights to rebrand SeekEvents as your own tool. You can replace the name, logo, and colors with your own branding and offer it as part of your service packages or sell it as a standalone product. It's the fastest way to add a premium, branded deliverable to your agency without building anything from scratch.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Does it use AI to generate graphics or artwork?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>No. SeekEvents is a design tool, not an AI image generator. It uses your event details and your brand assets to build on-brand graphics from professionally designed templates. Templates that support photos (like Billboard and Duotone) use photos you upload - your venue, your crowd, your brand. No AI-generated imagery.</p>
+</div>
+</div>
+<div class="faq-item">
+<button aria-expanded="false" class="faq-q">
+          Is there a refund policy?
+          <span class="faq-icon">+</span>
+</button>
+<div class="faq-a" style="display:none; max-height:none;">
+<p>Yes - details are included at checkout. We stand behind the tool and want you to get value from day one. If you have questions before purchasing, reach out and we'll get back to you quickly.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL CTA -->
+<div class="final-cta">
+<div class="wrap">
+<h2>Stop rebuilding the same<br/>graphic <em>every week.</em></h2>
+<p>Fill in your event once. Get every size, perfectly branded, in seconds. Weekly events, monthly series - done.</p>
+<div class="ctas">
+<a class="btn-primary" href="#pricing" style="font-size:17px;padding:18px 36px;">Get SeekEvents Now →</a>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<p style="margin-bottom:8px;">
+<a href="https://www.serialprogressseeker.com/terms" target="_blank">Terms</a>  · 
+    <a href="https://www.serialprogressseeker.com/privacy" target="_blank">Privacy</a>  · 
+    <a href="https://www.serialprogressseeker.com/support" target="_blank">Support</a>
+</p>
+<p>© 2026 Serial Progress Seeker. All rights reserved.</p>
+</footer>
+
+<script id="seekevents-final-fix-script">
+document.addEventListener("DOMContentLoaded", function () {
+  const buttons = document.querySelectorAll(".faq-q");
+
+  buttons.forEach(function(btn) {
+    btn.setAttribute("aria-expanded", "false");
+    const answer = btn.nextElementSibling;
+    if (answer && answer.classList.contains("faq-a")) {
+      answer.classList.remove("open");
+      answer.style.display = "none";
+    }
+
+    btn.addEventListener("click", function(e) {
+      e.preventDefault();
+
+      const target = btn.nextElementSibling;
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+
+      buttons.forEach(function(otherBtn) {
+        otherBtn.setAttribute("aria-expanded", "false");
+        const otherAnswer = otherBtn.nextElementSibling;
+        if (otherAnswer && otherAnswer.classList.contains("faq-a")) {
+          otherAnswer.classList.remove("open");
+          otherAnswer.style.display = "none";
+        }
+      });
+
+      if (!isOpen && target && target.classList.contains("faq-a")) {
+        btn.setAttribute("aria-expanded", "true");
+        target.classList.add("open");
+        target.style.display = "block";
+      }
+    });
+  });
+});
+</script></body>
+</html>
